@@ -22,3 +22,18 @@ O membro da equipe recebe só a tarefa descrita pelo líder e lê os arquivos qu
 
 ## Provedor Fake (14/12/2026)
 Permite desenvolver e demonstrar a interface sem gastar API.
+
+## Robô próprio em vez do mascote oficial do Claude (14/12/2026)
+O mascote laranja do Claude é marca da Anthropic e o repositório é público. Criei um robô original em pixel art
+na paleta laranja, com uma cor de destaque por agente (antena, olhos, gravata, mesa).
+
+## Polling em vez de WebSocket/SSE (14/12/2026)
+O servidor embutido do PHP atende uma requisição por vez; uma conexão SSE aberta travaria a API.
+Polling a cada 1 s em `api.php?acao=eventos&depois=N` é simples e suficiente.
+
+## Job da tela roda em processo separado (14/12/2026)
+A API cria o job como "na_fila" e dispara `bin/worker.php` em segundo plano, então a página nunca fica presa esperando a IA.
+
+## Tela só para o próprio computador (14/12/2026)
+Cada pedido gasta créditos de API. A API recusa IPs que não sejam 127.0.0.1/::1, exige JSON e a mesma origem no POST
+(proteção contra CSRF) e a página usa CSP sem script inline.
