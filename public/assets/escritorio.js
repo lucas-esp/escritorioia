@@ -80,6 +80,18 @@ function limparSala() {
     estado.tokens = 0;
     estado.arquivos.clear();
     $('#tokens').textContent = '0';
+    $('#btn-ver-pagina').hidden = true;
+    if ($('#dlg-preview').open) $('#dlg-preview').close();
+}
+
+async function carregarArquivos() {
+    const job = estado.job;
+    const arquivos = await api({ acao: 'arquivos', job }).catch(() => []);
+    if (job !== estado.job) return; // trocou de job enquanto carregava
+    arquivos.forEach((a) => adicionarArquivo(a.caminho));
+    if (!estado.arquivos.size && !$('#lista-arquivos .vazio')) {
+        $('#lista-arquivos').replaceChildren(Object.assign(document.createElement('li'), { className: 'vazio', textContent: 'Nenhum arquivo ainda.' }));
+    }
 }
 
 // ---------- Ações visuais ----------
@@ -186,6 +198,8 @@ function noFeed(agente, texto, erro = false) {
     if (noFim) feed.scrollTop = feed.scrollHeight;
 }
 
+const ehPagina = (caminho) => /\.html?$/i.test(caminho);
+
 function adicionarArquivo(caminho) {
     if (estado.arquivos.has(caminho)) return;
     estado.arquivos.add(caminho);
@@ -196,8 +210,52 @@ function adicionarArquivo(caminho) {
     btn.textContent = caminho;
     btn.addEventListener('click', () => abrirArquivo(caminho));
     li.append(btn);
+    if (ehPagina(caminho)) {
+        const ver = document.createElement('button');
+        ver.type = 'button';
+        ver.className = 'ver';
+        ver.textContent = '▶ Ver';
+        ver.title = 'Abrir a página numa janela isolada';
+        ver.addEventListener('click', () => verPagina(caminho));
+        li.append(ver);
+    }
     $('#lista-arquivos').append(li);
+    atualizarBotaoPagina();
 }
+
+/** Página principal do job: public/index.html > index.html > primeiro .html. */
+function paginaPrincipal() {
+    const paginas = [...estado.arquivos].filter(ehPagina);
+    return paginas.find((p) => p === 'public/index.html')
+        ?? paginas.find((p) => p === 'index.html')
+        ?? paginas.find((p) => p.endsWith('/index.html'))
+        ?? paginas[0]
+        ?? null;
+}
+
+function atualizarBotaoPagina() {
+    $('#btn-ver-pagina').hidden = paginaPrincipal() === null;
+}
+
+function urlPreview(caminho) {
+    const partes = caminho.split('/').map(encodeURIComponent).join('/');
+    return `preview.php/${encodeURIComponent(estado.job)}/${partes}`;
+}
+
+function verPagina(caminho) {
+    const url = urlPreview(caminho);
+    $('#preview-titulo').textContent = caminho;
+    $('#preview-nova-aba').href = url;
+    $('#preview-frame').src = url;
+    $('#dlg-preview').showModal();
+}
+
+$('#btn-ver-pagina').addEventListener('click', () => {
+    const p = paginaPrincipal();
+    if (p) verPagina(p);
+});
+$('#preview-fechar').addEventListener('click', () => $('#dlg-preview').close());
+$('#dlg-preview').addEventListener('close', () => { $('#preview-frame').src = 'about:blank'; });
 
 async function abrirArquivo(caminho) {
     const vis = $('#visualizador');
@@ -336,6 +394,7 @@ async function selecionarJob(id, { replay = false } = {}) {
     estado.animar = replay || !terminado;
     estado.passo = replay ? PASSO_REPLAY_MS : PASSO_MS;
     receber(r);
+    if (terminado && !replay) carregarArquivos();
     if (!terminado) agendarPoll();
 }
 
@@ -435,14 +494,8 @@ for (const aba of document.querySelectorAll('.abas-botoes button')) {
             outra.setAttribute('aria-selected', String(outra === aba));
             $('#aba-' + outra.dataset.aba).hidden = outra !== aba;
         }
-        if (aba.dataset.aba === 'arquivos' && estado.job) {
-            // Garante a lista completa (inclui arquivos de antes de abrir a tela)
-            const arquivos = await api({ acao: 'arquivos', job: estado.job }).catch(() => []);
-            arquivos.forEach((a) => adicionarArquivo(a.caminho));
-            if (!estado.arquivos.size) {
-                $('#lista-arquivos').replaceChildren(Object.assign(document.createElement('li'), { className: 'vazio', textContent: 'Nenhum arquivo ainda.' }));
-            }
-        }
+        // Garante a lista completa (inclui arquivos de antes de abrir a tela)
+        if (aba.dataset.aba === 'arquivos' && estado.job) await carregarArquivos();
     });
 }
 
