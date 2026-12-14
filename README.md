@@ -42,6 +42,7 @@ os balões de fala e os arquivos sendo salvos, além de rever qualquer job com o
 
 > A tela só aceita acesso do próprio computador, porque cada pedido gasta créditos de API.
 > Para liberar em outra máquina, defina `PERMITIR_ACESSO_REMOTO=1` no `.env`, e só faça isso atrás de uma autenticação.
+<img width="1879" height="753" alt="image" src="https://github.com/user-attachments/assets/fa4636e3-db9c-4a08-bb01-92dde77718b8" />
 
 ## Documentação
 
