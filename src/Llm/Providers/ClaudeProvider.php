@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Escritorio\Llm\Providers;
 
 use Anthropic\Client;
+use Anthropic\Core\Exceptions\AuthenticationException;
+use RuntimeException;
 use Anthropic\Lib\Streaming\MessageAccumulator;
 use Escritorio\Llm\LlmProvider;
 use Escritorio\Llm\LlmResponse;
@@ -66,8 +68,16 @@ final class ClaudeProvider implements LlmProvider
         );
 
         $accumulator = MessageAccumulator::forBetaMessages();
-        foreach ($stream as $event) {
-            $accumulator->accumulate($event);
+        try {
+            foreach ($stream as $event) {
+                $accumulator->accumulate($event);
+            }
+        } catch (AuthenticationException $e) {
+            throw new RuntimeException(
+                'Claude recusou a credencial. Confira se o arquivo .env existe na pasta do projeto '
+                . '(não .env.txt) e se ANTHROPIC_API_KEY tem a chave completa, sem aspas. Detalhe: ' . $e->getMessage(),
+                previous: $e,
+            );
         }
         $response = $accumulator->message();
 
@@ -98,9 +108,14 @@ final class ClaudeProvider implements LlmProvider
             // O conteúdo original volta intacto na próxima chamada (inclui os blocos de raciocínio).
             message: Message::assistant($text, $calls, 'claude', $response->content),
             stopReason: $stop,
-            inputTokens: (int) $response->usage->inputTokens,
+            // Com cache ligado, inputTokens traz só a parte fora do cache: o total é a soma dos três.
+            inputTokens: (int) $response->usage->inputTokens
+                + (int) $response->usage->cacheReadInputTokens
+                + (int) $response->usage->cacheCreationInputTokens,
             outputTokens: (int) $response->usage->outputTokens,
             refusalDetail: $refusal,
+            cacheReadTokens: (int) $response->usage->cacheReadInputTokens,
+            cacheWriteTokens: (int) $response->usage->cacheCreationInputTokens,
         );
     }
 

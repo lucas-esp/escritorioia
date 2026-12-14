@@ -55,6 +55,8 @@ final class Agent
                 'modelo' => $this->provider->model(),
                 'entrada' => $resp->inputTokens,
                 'saida' => $resp->outputTokens,
+                'cache_leitura' => $resp->cacheReadTokens,
+                'cache_escrita' => $resp->cacheWriteTokens,
             ]);
             if (trim($resp->text()) !== '') {
                 $this->emit('mensagem', ['texto' => $resp->text()]);
