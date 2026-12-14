@@ -1,0 +1,25 @@
+{
+    "name": "portfolio/escritorio-ia",
+    "description": "Escritório virtual de agentes de IA: um Tech Lead recebe o pedido e delega para Front-end, Back-end, Segurança e QA.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-pdo_sqlite": "*",
+        "anthropic-ai/sdk": "^1.20",
+        "guzzlehttp/guzzle": "^7"
+    },
+    "autoload": {
+        "psr-4": {
+            "Escritorio\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": false
+        }
+    }
+}

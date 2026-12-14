@@ -1,0 +1,29 @@
+# Dependências e ferramentas locais
+/vendor/
+/tools/
+
+# Segredos: NUNCA versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+auth.json
+
+# Dados gerados em tempo de execução
+/storage/
+/workspace/
+*.sqlite
+*.sqlite-*
+*.log
+
+# Configurações locais de ferramentas
+.claude/settings.local.json
+.obsidian/workspace*.json
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
