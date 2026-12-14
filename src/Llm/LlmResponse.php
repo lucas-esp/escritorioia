@@ -8,6 +8,9 @@ final class LlmResponse
 {
     /**
      * @param 'end'|'tool_use'|'max_tokens'|'refusal'|'other' $stopReason
+     * @param int $inputTokens      total de entrada, INCLUINDO o que veio do cache
+     * @param int $cacheReadTokens  parte da entrada lida do cache (mais barata)
+     * @param int $cacheWriteTokens parte da entrada gravada no cache (um pouco mais cara)
      */
     public function __construct(
         public readonly Message $message,
@@ -15,6 +18,8 @@ final class LlmResponse
         public readonly int $inputTokens = 0,
         public readonly int $outputTokens = 0,
         public readonly ?string $refusalDetail = null,
+        public readonly int $cacheReadTokens = 0,
+        public readonly int $cacheWriteTokens = 0,
     ) {}
 
     public function text(): string
