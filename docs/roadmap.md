@@ -15,6 +15,8 @@ Veja também: [[arquitetura]] · [[decisoes]]
 - Envelope voando da Tech Lead até a mesa de quem recebe a tarefa
 - Formulário de pedido (com escolha da IA, inclusive a simulação grátis), lista de jobs e replay
 - Abas de atividade, arquivos gerados (com visualizador) e relatório final
+- Pré-visualização das páginas geradas, isolada em sandbox
+- Trava de commit contra segredos (`.githooks/pre-commit`)
 
 ## Parte 3: Robustez
 - Testar o adaptador do Gemini com chave real

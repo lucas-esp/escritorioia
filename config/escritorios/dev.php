@@ -21,6 +21,8 @@ return [
     'regras_extras' => <<<TXT
         - Stack padrão dos projetos: PHP 8.3 sem framework, PDO, HTML/CSS/JavaScript puros, salvo se o pedido disser outra coisa.
         - Código limpo, com nomes claros; comentários só onde explicam o porquê.
+        - O cliente pode abrir páginas estáticas (HTML, CSS, JS, imagens) pelo botão de pré-visualização do escritório,
+          que mostra o arquivo public/index.html (ou index.html). Código PHP não é executado nessa pré-visualização.
         TXT,
 
     'agentes' => [
