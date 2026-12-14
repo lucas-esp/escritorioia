@@ -40,9 +40,19 @@ Abra **http://127.0.0.1:8000**. Cada agente é um robô em pixel art com a sua c
 e o post-it mostra a tarefa que ele recebeu. Dá para acompanhar ao vivo a Tech Lead mandando os envelopes de tarefa,
 os balões de fala e os arquivos sendo salvos, além de rever qualquer job com o botão **Replay**.
 
+Quando a equipe cria uma página (HTML/CSS/JS), o botão **▶ Ver página** abre o resultado numa janela isolada
+(*sandbox*): o código gerado pela IA não acessa o escritório, não chama a API e não envia dados para fora.
+Arquivos PHP não são executados na pré-visualização.
+
 > A tela só aceita acesso do próprio computador, porque cada pedido gasta créditos de API.
 > Para liberar em outra máquina, defina `PERMITIR_ACESSO_REMOTO=1` no `.env`, e só faça isso atrás de uma autenticação.
 <img width="1879" height="753" alt="image" src="https://github.com/user-attachments/assets/fa4636e3-db9c-4a08-bb01-92dde77718b8" />
+
+## Trava contra segredos
+
+O `composer install` liga um *pre-commit hook* (`.githooks/pre-commit`) que recusa commits com chaves de API,
+tokens, chaves privadas, arquivos `.env`, banco de dados ou `.env.example` preenchido. Ele mostra só o arquivo e a linha,
+nunca o valor. Para ligar manualmente: `git config core.hooksPath .githooks`.
 
 ## Documentação
 

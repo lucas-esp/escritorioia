@@ -26,6 +26,7 @@ header('Referrer-Policy: no-referrer');
         </div>
     </div>
     <div class="placar" aria-live="polite">
+        <button type="button" id="btn-ver-pagina" hidden>▶ Ver página</button>
         <span id="status-job" class="pilula">sem job</span>
         <span class="pilula" title="Tokens usados neste job"><b id="tokens">0</b> tokens</span>
     </div>
@@ -83,6 +84,16 @@ header('Referrer-Policy: no-referrer');
         </div>
     </aside>
 </main>
+
+<dialog id="dlg-preview" class="dlg-preview" aria-labelledby="preview-titulo">
+    <div class="preview-topo">
+        <strong id="preview-titulo">Pré-visualização</strong>
+        <span class="preview-aviso">Página isolada: sem acesso ao escritório nem à internet. PHP não é executado.</span>
+        <a id="preview-nova-aba" href="#" target="_blank" rel="noopener noreferrer">Abrir em nova aba ↗</a>
+        <button type="button" id="preview-fechar" class="secundario" aria-label="Fechar">✕</button>
+    </div>
+    <iframe id="preview-frame" title="Página gerada pela equipe" sandbox="allow-scripts allow-modals"></iframe>
+</dialog>
 
 <template id="tpl-mesa">
     <article class="posto" data-estado="ocioso">

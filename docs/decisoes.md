@@ -34,6 +34,15 @@ Polling a cada 1 s em `api.php?acao=eventos&depois=N` é simples e suficiente.
 ## Job da tela roda em processo separado (14/12/2026)
 A API cria o job como "na_fila" e dispara `bin/worker.php` em segundo plano, então a página nunca fica presa esperando a IA.
 
+## Pré-visualização em sandbox (14/12/2026)
+O HTML/JS gerado pela IA é não confiável: se rodasse na mesma origem do escritório, poderia chamar a API e criar jobs pagos.
+`preview.php` serve só arquivos estáticos com CSP `sandbox` (origem isolada), `connect-src 'none'` e `form-action 'none'`.
+O iframe também tem `sandbox`, numa segunda camada. PHP gerado nunca é executado.
+
+## Trava de commit versionada (14/12/2026)
+Uma chave de API quase foi commitada dentro do `.env.example`. O hook fica em `.githooks/` (versionado) e o `composer install`
+o liga para qualquer pessoa que clonar. Ele mostra arquivo e linha, nunca o valor do segredo.
+
 ## Tela só para o próprio computador (14/12/2026)
 Cada pedido gasta créditos de API. A API recusa IPs que não sejam 127.0.0.1/::1, exige JSON e a mesma origem no POST
 (proteção contra CSRF) e a página usa CSP sem script inline.
