@@ -9,11 +9,12 @@ Veja também: [[arquitetura]] · [[decisoes]]
 - Registro de eventos em SQLite
 - Comando de terminal com acompanhamento ao vivo
 
-## ⏳ Parte 2: Escritório visual
-- Página web com o escritório desenhado: mesas, avatares, balões de fala
-- Animação a partir dos eventos (quem está pensando, delegando, salvando arquivo)
-- Formulário para enviar pedidos e histórico de jobs
-- Visualizador dos arquivos gerados
+## ✅ Parte 2: Escritório visual (concluída em 14/12/2026)
+- Robôs em pixel art (laranja, com uma cor de destaque por agente), sentados em mesas com plaquinha da função
+- Post-it com a tarefa delegada, monitor mostrando a ferramenta em uso, balões de fala
+- Envelope voando da Tech Lead até a mesa de quem recebe a tarefa
+- Formulário de pedido (com escolha da IA, inclusive a simulação grátis), lista de jobs e replay
+- Abas de atividade, arquivos gerados (com visualizador) e relatório final
 
 ## Parte 3: Robustez
 - Testar o adaptador do Gemini com chave real

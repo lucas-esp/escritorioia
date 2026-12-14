@@ -42,12 +42,27 @@ final class EventStore
             );
             CREATE INDEX IF NOT EXISTS idx_eventos_job ON eventos(job_id, id);
         SQL);
+
+        // Migração: coluna de opções do job (ex.: provedor escolhido na tela).
+        $cols = array_column($this->db->query('PRAGMA table_info(jobs)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+        if (!in_array('opcoes', $cols, true)) {
+            $this->db->exec('ALTER TABLE jobs ADD COLUMN opcoes TEXT');
+        }
     }
 
-    public function createJob(string $id, string $office, string $pedido): void
+    /**
+     * @param 'na_fila'|'executando' $status
+     * @param array<string, mixed>   $opcoes
+     */
+    public function createJob(string $id, string $office, string $pedido, string $status = 'executando', array $opcoes = []): void
     {
-        $this->db->prepare('INSERT INTO jobs (id, escritorio, pedido, status, criado_em) VALUES (?, ?, ?, ?, ?)')
-            ->execute([$id, $office, $pedido, 'executando', self::now()]);
+        $this->db->prepare('INSERT INTO jobs (id, escritorio, pedido, status, criado_em, opcoes) VALUES (?, ?, ?, ?, ?, ?)')
+            ->execute([$id, $office, $pedido, $status, self::now(), json_encode($opcoes, JSON_UNESCAPED_UNICODE)]);
+    }
+
+    public function markRunning(string $id): void
+    {
+        $this->db->prepare("UPDATE jobs SET status = 'executando' WHERE id = ?")->execute([$id]);
     }
 
     public function finishJob(string $id, string $status, string $resultado): void

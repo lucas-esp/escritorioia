@@ -30,6 +30,19 @@ php bin/escritorio.php "Crie um CRUD de tarefas com login"
 
 Os arquivos gerados ficam em `workspace/<id-do-job>/`.
 
+## Escritório visual
+
+```bash
+php -S 127.0.0.1:8000 -t public
+```
+
+Abra **http://127.0.0.1:8000**. Cada agente é um robô em pixel art com a sua cor; a plaquinha da mesa mostra a função
+e o post-it mostra a tarefa que ele recebeu. Dá para acompanhar ao vivo a Tech Lead mandando os envelopes de tarefa,
+os balões de fala e os arquivos sendo salvos, além de rever qualquer job com o botão **Replay**.
+
+> A tela só aceita acesso do próprio computador, porque cada pedido gasta créditos de API.
+> Para liberar em outra máquina, defina `PERMITIR_ACESSO_REMOTO=1` no `.env`, e só faça isso atrás de uma autenticação.
+
 ## Documentação
 
 - [Arquitetura](docs/arquitetura.md)

@@ -7,6 +7,7 @@ Escritório atual: `dev` (Tech Lead, Back-end, Front-end, Segurança, QA). Plane
 
 - Rodar um job: `php bin/escritorio.php "pedido"` (opções: `--escritorio=dev`, `--provider=claude|gemini|fake`)
 - Testar sem gastar API: `--provider=fake`
+- Tela visual: `php -S 127.0.0.1:8000 -t public` → http://127.0.0.1:8000 (a API em `public/api.php` dispara `bin/worker.php <jobId>` em segundo plano)
 - Composer fica em `tools/composer.phar`: `php tools/composer.phar <comando>`
 - Verificar sintaxe: `php -l arquivo.php`
 
@@ -15,6 +16,7 @@ Escritório atual: `dev` (Tech Lead, Back-end, Front-end, Segurança, QA). Plane
 - `src/Llm/`: camada neutra de IA. `LlmProvider` é o contrato; `Providers/` tem Claude (SDK oficial `anthropic-ai/sdk`), Gemini (REST via curl, ainda não testado com chave real) e Fake. Agentes e escritório **nunca** importam nada de um provedor específico.
 - `src/Office/`: `Office` monta a equipe a partir de `config/escritorios/<id>.php`; `Agent` roda o loop IA → ferramentas → IA; `EventStore` (SQLite em `storage/`) registra tudo o que acontece, e é a fonte da interface visual; `Workspace` é a pasta de cada job em `workspace/<jobId>/`, com validação de caminho.
 - `src/Office/Tools/`: ferramentas dos agentes (uma classe por arquivo, PSR-4).
+- `public/`: tela (HTML/CSS/JS puros, sem bibliotecas). O JS faz polling de `api.php?acao=eventos` e converte cada evento em animação. Texto da IA entra sempre via `textContent`. A CSP em `index.php` proíbe script inline.
 - `.env`: provedor padrão, chaves, override por agente (`AGENTE_<ID>_PROVIDER` / `AGENTE_<ID>_MODELO`).
 
 ## Convenções

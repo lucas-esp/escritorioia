@@ -7,7 +7,7 @@
  * e troque os agentes, os prompts e as ferramentas.
  *
  * Campos de cada agente:
- *   nome, cargo, avatar (emoji), cor (para a tela), prompt (instruções do papel),
+ *   nome, cargo, mesa (rótulo na plaquinha da mesa), avatar (emoji, usado no terminal), cor (destaque do robô e da mesa), prompt (instruções do papel),
  *   ferramentas: delegar_tarefa | salvar_arquivo | ler_arquivo | listar_arquivos | verificar_sintaxe_php
  *   esforco: low | medium | high (quanto o modelo "pensa")
  *   provider / modelo: opcionais; o padrão vem do .env (PROVIDER_PADRAO, CLAUDE_MODEL, GEMINI_MODEL)
@@ -27,8 +27,9 @@ return [
         'tech_lead' => [
             'nome' => 'Marina',
             'cargo' => 'Tech Lead',
+            'mesa' => 'Tech Lead',
             'avatar' => '👩‍💼',
-            'cor' => '#7c5cff',
+            'cor' => '#a78bfa',
             'esforco' => 'high',
             'max_iteracoes' => 25,
             'ferramentas' => ['delegar_tarefa', 'listar_arquivos', 'ler_arquivo'],
@@ -49,8 +50,9 @@ return [
         'backend' => [
             'nome' => 'Rafael',
             'cargo' => 'Desenvolvedor Back-end PHP',
+            'mesa' => 'Dev Back-end',
             'avatar' => '🧑‍💻',
-            'cor' => '#2f9e44',
+            'cor' => '#4ade80',
             'esforco' => 'medium',
             'ferramentas' => ['salvar_arquivo', 'ler_arquivo', 'listar_arquivos', 'verificar_sintaxe_php'],
             'prompt' => <<<TXT
@@ -63,8 +65,9 @@ return [
         'frontend' => [
             'nome' => 'Léo',
             'cargo' => 'Desenvolvedor Front-end',
+            'mesa' => 'Dev Front-end',
             'avatar' => '🎨',
-            'cor' => '#1c7ed6',
+            'cor' => '#38bdf8',
             'esforco' => 'medium',
             'ferramentas' => ['salvar_arquivo', 'ler_arquivo', 'listar_arquivos'],
             'prompt' => <<<TXT
@@ -78,8 +81,9 @@ return [
         'seguranca' => [
             'nome' => 'Bianca',
             'cargo' => 'Especialista em Segurança (AppSec)',
+            'mesa' => 'Security',
             'avatar' => '🛡️',
-            'cor' => '#e03131',
+            'cor' => '#f87171',
             'esforco' => 'high',
             'ferramentas' => ['ler_arquivo', 'listar_arquivos', 'salvar_arquivo'],
             'prompt' => <<<TXT
@@ -94,8 +98,9 @@ return [
         'qa' => [
             'nome' => 'Caio',
             'cargo' => 'Analista de QA',
+            'mesa' => 'QA',
             'avatar' => '🔍',
-            'cor' => '#f08c00',
+            'cor' => '#facc15',
             'esforco' => 'medium',
             'ferramentas' => ['ler_arquivo', 'listar_arquivos', 'salvar_arquivo', 'verificar_sintaxe_php'],
             'prompt' => <<<TXT

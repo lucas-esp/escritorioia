@@ -11,6 +11,7 @@ use Escritorio\Office\Tools\ListarArquivos;
 use Escritorio\Office\Tools\SalvarArquivo;
 use Escritorio\Office\Tools\Tool;
 use Escritorio\Office\Tools\VerificarSintaxePhp;
+use Escritorio\Support\Env;
 use InvalidArgumentException;
 use Throwable;
 
@@ -59,14 +60,16 @@ final class Office
         $jobId ??= self::newJobId();
         $ctx = new JobContext($jobId, new Workspace($this->workspaceBase . '/' . $jobId), $this->events);
 
-        $this->events->createJob($jobId, $this->config['id'], $pedido);
+        // Job criado pela tela já existe (na fila); pelo terminal, é criado aqui.
+        if ($this->events->job($jobId) === null) {
+            $this->events->createJob($jobId, $this->config['id'], $pedido);
+        } else {
+            $this->events->markRunning($jobId);
+        }
         $this->events->emit($jobId, null, 'job_iniciado', [
             'pedido' => $pedido,
             'escritorio' => $this->config['id'],
-            'equipe' => array_map(static fn (AgentProfile $a) => [
-                'nome' => $a->nome, 'cargo' => $a->cargo, 'avatar' => $a->avatar, 'cor' => $a->cor,
-                'provider' => $a->provider, 'modelo' => $a->modelo,
-            ], $this->agentes),
+            'equipe' => $this->teamSummary(),
         ]);
 
         $liderId = $this->config['lider'];
@@ -80,6 +83,29 @@ final class Office
         }
         $this->events->emit($jobId, null, 'job_concluido', ['resultado' => $resultado]);
         return $resultado;
+    }
+
+    /**
+     * Dados públicos da equipe (para a tela). Não inclui prompts nem chaves.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public function teamSummary(): array
+    {
+        return array_map(fn (AgentProfile $a) => [
+            'id' => $a->id,
+            'nome' => $a->nome,
+            'cargo' => $a->cargo,
+            'mesa' => $a->mesa,
+            'cor' => $a->cor,
+            'lider' => $a->id === $this->config['lider'],
+            'provider' => $a->provider,
+            'modelo' => $a->modelo ?? match ($a->provider) {
+                'claude' => Env::get('CLAUDE_MODEL', 'claude-opus-5-5'),
+                'gemini' => Env::get('GEMINI_MODEL'),
+                default => null,
+            },
+        ], $this->agentes);
     }
 
     private function buildAgent(AgentProfile $p, JobContext $ctx): Agent
